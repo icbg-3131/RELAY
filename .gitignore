@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+dist/
+.relay/
+
+# Virtual environments and local test output
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.app/
+*.zip
+__MACOSX/
+relay-qa/
+screenshots/

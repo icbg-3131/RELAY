@@ -1,0 +1,134 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c0c0e;
+  --surface: #19191b;
+  --text: #fafafa;
+  --muted: #aaaab0;
+  --border: #66666b;
+  --lime: #c6f86b;
+  --red: #ff8b7e;
+  font: 15px/1.35 "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+* { box-sizing: border-box }
+[hidden], .symbols { display: none !important }
+body { margin: 0; min-width: 300px }
+main { width: min(94%, 962px); margin: clamp(14px, 5vh, 64px) auto 0 }
+header, .bar, .connection, .transport, .slider, .speech, button, #state {
+  display: flex; align-items: center; gap: 12px;
+}
+header, .transport { border-bottom: 1px solid var(--border) }
+header { justify-content: space-between; padding-bottom: 14px }
+h1, h2, p { margin: 0 }
+h1 { font-size: 29px; font-weight: 800; letter-spacing: .16em; line-height: 1 }
+h1 span { font-size: 17px; letter-spacing: .02em; color: #96969d; font-weight: 550; vertical-align: 4px }
+h2 { font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: .005em }
+svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+button, select, input { font: inherit; color: inherit; margin: 0 }
+button, select, input[type=text] {
+  border: 1px solid #818185; border-radius: 8px; background: transparent; min-height: 35px;
+  padding: 6px 14px; font-weight: 400;
+}
+button, select, input[type=range] { cursor: pointer }
+button { justify-content: center; gap: 9px; white-space: nowrap }
+button:hover, select:hover { background: #27272b; border-color: #bbb }
+button:active { background: #333338 }
+button:disabled { opacity: .52; cursor: wait }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px }
+.connection { gap: 20px }
+#state { gap: 9px; color: #d4d4d8 }
+#state::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #808087 }
+#state[data-state=Connected]::before { background: var(--lime) }
+#state[data-state=Paused]::before { background: #ffc36b }
+#session { color: #d0d0d5; font-size: 14px; margin-top: 12px; text-align: right; font-variant-numeric: tabular-nums }
+.bar { margin: 17px 0 14px; gap: 18px }
+.bar button:last-child, .volume, #preview { margin-left: auto }
+#cached, #notice, input::placeholder { color: var(--muted) }
+#pads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px }
+.pad { position: relative; min-width: 0; height: clamp(80px, 12vh, 98px) }
+.pad .trigger { font-weight: 400; width: 100%; height: 100%; background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 11px; font-size: 16px }
+.pad .trigger:hover { background: #212124; color: var(--text); border-color: #9b9ba1 }
+.pad.filled .trigger { color: var(--text); justify-content: start; align-items: end; padding: 0 14px 15px; font-weight: 600 }
+.pad.filled .trigger span { overflow: hidden; text-overflow: ellipsis }
+.pad.playing .trigger, .pad.over .trigger, .pad .trigger:active { color: var(--lime); border-color: var(--lime); background: #21261b }
+.pad.busy .trigger { color: var(--muted) }
+.pad.cached kbd { color: var(--lime); border-color: #8ba958 }
+kbd { border: 1px solid #838388; font: 13px/1.3 "Helvetica Neue", -apple-system, sans-serif; padding: 4px 10px; border-radius: 6px }
+.pad kbd { position: absolute; top: 9px; left: 11px; font: 14px/1.25 "Menlo", monospace; padding: 2px 8px; color: #eee; background: #101012 }
+.actions { position: absolute; display: flex; top: 4px; right: 6px; gap: 2px }
+.actions button { border: 0; padding: 7px; color: #ceced3 }
+.actions button:hover { color: white; background: #39393c }
+.actions svg { width: 18px; height: 18px }
+.transport { margin: 20px 0 15px; padding-bottom: 19px }
+#stop, #remove { color: var(--red); background: #391c19; border-color: var(--red); font-weight: 600 }
+#stop { padding-inline: 17px; margin-right: 7px }
+#stop:hover, #remove:hover, #stop.pressed { background: #5a2926 }
+.slider { gap: 16px }
+.volume svg { width: 24px; height: 24px }
+output { color: #d2d2d6; white-space: nowrap; font-variant-numeric: tabular-nums }
+#percent { min-width: 40px; text-align: right }
+input[type=range] {
+  --fill: 60%; accent-color: var(--lime); appearance: none; height: 24px; min-width: 0; width: 100%;
+  background: linear-gradient(to right, var(--lime) var(--fill), #55565b var(--fill)) no-repeat center / 100% 5px;
+}
+input[type=range]::-webkit-slider-thumb { appearance: none; background: var(--lime); width: 16px; height: 16px; border-radius: 50% }
+.volume { width: min(33%, 303px) }
+input[type=text] { display: block; width: 100%; height: 40px; margin: 13px 0 16px; background: var(--surface); font-size: 16px; font-weight: 400 }
+.speech { gap: 14px }
+.speech button, select { min-height: 39px; padding-inline: 18px; font-size: 16px }
+.voice { width: 27%; position: relative }
+.voice svg { position: absolute; right: 12px; top: 10px; pointer-events: none }
+select { appearance: none; width: 100%; padding-right: 36px; text-overflow: ellipsis }
+.speed { width: 25%; margin-left: 13px }
+.accent { background: var(--lime); border-color: var(--lime); color: #10110d; font-weight: 650 }
+.accent:hover { background: #d9fc9e; border-color: #d9fc9e }
+#notice { margin: 12px 0 8px; min-height: 21px; font-size: 14px; overflow-wrap: anywhere }
+#notice.error { color: var(--red) }
+dialog { width: min(92%, 412px); border: 1px solid var(--border); border-radius: 14px; padding: 22px; background: var(--bg) }
+dialog::backdrop { background: #000a }
+dialog .bar { margin: 0 0 20px; gap: 10px }
+dialog .bar:last-child { margin: 20px 0 0 }
+@media (min-width: 761px) and (max-height: 760px) {
+  main { margin-top: 13px }
+  .pad { height: clamp(77px, calc((100vh - 407px) / 3), 98px) }
+  main:has(#session:not([hidden])) .pad { height: clamp(74px, calc((100vh - 440px) / 3), 95px) }
+}
+@media (max-height: 665px) {
+  main { margin-top: 12px }
+  .bar { margin: 10px 0 }
+  .transport { margin: 12px 0; padding-bottom: 12px }
+  .pad { height: 76px }
+}
+@media (max-width: 760px) {
+  .speech { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+  .speed, .voice, #preview { width: 100%; margin: 0 }
+  .volume { width: 42% }
+}
+@media (max-width: 580px) {
+  :root { font-size: 14px }
+  main { margin-top: 15px }
+  header { flex-wrap: wrap; gap: 16px }
+  .connection { width: 100%; gap: 6px; justify-content: space-between }
+  h1 { font-size: 24px }
+  h2 { font-size: 19px }
+  .bar { gap: 10px }
+  button { padding-inline: 9px; gap: 6px }
+  #cached { font-size: 12px }
+  .volume { width: 52%; gap: 9px }
+  .transport kbd { display: none }
+  #pads { gap: 7px }
+  .pad { height: 92px }
+  .pad .trigger { padding: 20px 0 0; gap: 3px; font-size: 13px }
+  .pad.filled .trigger { padding: 0 8px 16px }
+  .pad kbd { left: 6px; top: 7px; padding: 1px 5px; font-size: 12px }
+  .actions { gap: 0; top: 1px; right: 1px }
+  .actions button { padding: 5px }
+  .speed { gap: 8px }
+  .speech button, select { padding-left: 12px; font-size: 14px }
+}
+@media (max-width: 375px) {
+  .bar { flex-wrap: wrap }
+  #cached { order: 3; width: 100% }
+  .trigger svg { display: none }
+}

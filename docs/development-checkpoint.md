@@ -1,0 +1,9 @@
+# RELAY 2.0 checkpoint
+
+Implementation and local verification complete on 14 December 2026. Source is in `relay/`, `web/` and `receiver/`. Start with `RELAY.command`. See [README](../README.md) for use and testing. These are historical results recorded in the original project, not independently reproduced in this packaging pass.
+
+- The final run of `python3 -m unittest discover -v` passed 16 tests in 19.960 seconds on an Apple Silicon Mac running macOS 15.6.1 with Python 3.14.7. Tests used Chromium, local TLS, the real Cocoa dialog and AVAudioPlayer, macOS speech, FFmpeg and ZIP extraction. A test-only callback chose the loopback dialog buttons. No test controls are compiled into the production app.
+- Twelve cached triggers after nine preloads required zero further audio downloads. Median time from local HTTP call to successful native play return was 63.2 ms (53.8–74.3 ms). Median server-to-ack was 78.0 ms. One confirmed stop measured 60.7 ms. These measurements exclude speaker latency. An earlier run exceeded a six-second test-process deadline. The final suite used a 20-second test allowance for GUI startup and exit.
+- Fixed the Cocoa modal result type, overlapping startup callbacks, local preview highlighting and stale clip requests. Verified refusal on decline, incorrect pin and wrong audio hash, interruption, volume limits, menu actions, cache cleanup and expiry. The sender also connected to its own private Wi-Fi address successfully.
+- The launcher served the production controller at http://127.0.0.1:47832/. The original live export has been excluded from the source repository. Generate a fresh invitation for each session. The extracted ad-hoc signature, archive contents and production script matched the build.
+- Still unverified on a second physical Mac are AirDrop, Gatekeeper and local network prompts, and latency over Wi-Fi. No Developer ID signing identity was installed. No system protections were changed.

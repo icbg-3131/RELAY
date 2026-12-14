@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="relay-key" content="__CSRF__">
+  <title>RELAY 2.0 · Soundboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/relay.css">
+  <script defer src="/relay.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 14v5q0 2 2 2h14q2 0 2-2v-5"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h6l2 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6M3 14h4v7H5q-2 0-2-2zm18 0h-4v7h2q2 0 2-2z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
+  <symbol id="square" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1" fill="currentColor"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zm14-2a7 7 0 0 1 0 10m3-13a11 11 0 0 1 0 16"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path stroke-width="3.5" d="M5 12h.1m6.9 0h.1m6.9 0h.1"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+</svg>
+<main>
+  <header>
+    <h1>RELAY <span>2.0</span></h1>
+    <div class="connection">
+      <span id="state" role="status">Disconnected</span>
+      <button id="export"><svg><use href="#download"/></svg>Export receiver</button>
+      <button id="end" hidden>End session</button>
+    </div>
+  </header>
+  <div id="session" hidden></div>
+  <section aria-labelledby="board-title">
+    <div class="bar">
+      <h2 id="board-title">Soundboard</h2><span id="cached">0 / 0 cached</span>
+      <button id="file"><svg><use href="#folder"/></svg>Play file</button>
+    </div>
+    <div id="pads"></div>
+    <div class="transport">
+      <button id="stop" aria-keyshortcuts="Space Escape"><svg><use href="#square"/></svg>Stop</button>
+      <kbd>Space</kbd><kbd>Esc</kbd>
+      <label class="slider volume"><svg><use href="#speaker"/></svg>
+        <input id="volume" type="range" value="60" aria-label="Playback volume">
+        <output for="volume" id="percent">60%</output>
+      </label>
+    </div>
+  </section>
+  <section aria-labelledby="speech-title">
+    <h2 id="speech-title">Text to speech</h2>
+    <input id="phrase" type="text" placeholder="Type something to say…" aria-label="Text to speak" maxlength="400" autocomplete="off">
+    <div class="speech">
+      <div class="voice"><select id="voice" aria-label="Voice"><option value="">System voice</option></select><svg><use href="#down"/></svg></div>
+      <label class="slider speed">
+        <input id="speed" type="range" min="90" max="270" value="175" step="5" aria-label="Speech speed">
+        <output for="speed" id="wpm">175 wpm</output>
+      </label>
+      <button id="preview"><svg><use href="#headphones"/></svg>Preview</button>
+      <button class="accent" id="speak"><svg><use href="#play"/></svg>Speak</button>
+    </div>
+  </section>
+  <input type="file" id="picker" accept=".mp3,.wav,.aif,.aiff,.m4a" hidden>
+  <p id="notice" role="status" aria-live="polite"></p>
+</main>
+<dialog id="edit" aria-labelledby="edit-title">
+  <div class="bar"><h2 id="edit-title">Edit sound</h2><button id="cancel">Close</button></div>
+  <label for="name">Sound name</label>
+  <input type="text" id="name" maxlength="48" autocomplete="off">
+  <div class="bar">
+    <button id="remove">Remove</button>
+    <button id="replace">Replace</button>
+    <button class="accent" id="save">Save</button>
+  </div>
+</dialog>
+</body>
+</html>
